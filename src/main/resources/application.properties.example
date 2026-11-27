@@ -1,0 +1,11 @@
+# Copy this file to application.properties (same folder) and fill in your local values.
+# application.properties is ignored by Git, so real credentials never get committed.
+
+# PostgreSQL
+db.postgres.url=jdbc:postgresql://localhost:5432/banking
+db.postgres.username=your_postgres_user
+db.postgres.password=your_postgres_password
+
+# MongoDB
+db.mongo.uri=mongodb://localhost:27017
+db.mongo.database=banking_notes

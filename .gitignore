@@ -16,3 +16,6 @@ Thumbs.db
 # Logs and local env files
 *.log
 .env
+
+# Real database config (commit application.properties.example instead)
+application.properties
