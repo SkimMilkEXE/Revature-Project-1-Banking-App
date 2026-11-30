@@ -215,7 +215,7 @@ public final class ConsoleIO {
     }
 
     /**
-     * Runs a user operation and displays expected banking or data-access errors without ending the menu.
+     * Runs a user operation and displays any error without ending the menu.
      */
     public void runSafely(Runnable action) {
         try {
@@ -224,6 +224,9 @@ public final class ConsoleIO {
             println("Error: " + e.getMessage());
         } catch (DataAccessException e) {
             println("A database operation failed. Please try again.");
+        } catch (RuntimeException e) {
+            // Unexpected errors (such as missing configuration) must not close the app; the details stay hidden.
+            println("Something went wrong. Please try again.");
         }
     }
 

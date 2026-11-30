@@ -22,7 +22,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.OffsetDateTime;
-import java.time.ZoneOffset;
+import java.time.ZoneId;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
@@ -376,12 +376,13 @@ public final class EmployeeMenu {
         }
     }
 
+    // Dates are typed in the employee's local time zone, so a day means their day, not a UTC day.
     private static OffsetDateTime atStartOfDay(LocalDate date) {
-        return date == null ? null : date.atStartOfDay().atOffset(ZoneOffset.UTC);
+        return date == null ? null : date.atStartOfDay(ZoneId.systemDefault()).toOffsetDateTime();
     }
 
     private static OffsetDateTime atEndOfDay(LocalDate date) {
-        return date == null ? null : date.atTime(LocalTime.MAX).atOffset(ZoneOffset.UTC);
+        return date == null ? null : date.atTime(LocalTime.MAX).atZone(ZoneId.systemDefault()).toOffsetDateTime();
     }
 
     private static String displayOptional(Object value) {
