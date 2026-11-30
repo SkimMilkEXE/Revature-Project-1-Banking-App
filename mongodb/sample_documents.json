@@ -1,0 +1,43 @@
+[
+  {
+    "_id": { "$oid": "674f00000000000000000001" },
+    "accountId": { "$numberInt": "4" },
+    "employeeId": { "$numberInt": "1" },
+    "category": "SUSPICIOUS_ACTIVITY",
+    "note": "Customer reported an unrecognized wire transfer; review before unfreezing.",
+    "createdAt": { "$date": "2026-11-20T14:05:00Z" },
+    "transactionId": { "$numberInt": "11" },
+    "tags": ["wire", "review"],
+    "resolved": false
+  },
+  {
+    "_id": { "$oid": "674f00000000000000000002" },
+    "accountId": { "$numberInt": "4" },
+    "employeeId": { "$numberInt": "1" },
+    "category": "WIRE_TRANSFER",
+    "note": "Wire transfer to account 6 was requested by the customer by phone.",
+    "createdAt": { "$date": "2026-11-20T14:00:00Z" },
+    "transactionId": { "$numberInt": "11" },
+    "tags": ["wire", "customer-request"],
+    "resolved": false
+  },
+  {
+    "_id": { "$oid": "674f00000000000000000003" },
+    "employeeId": { "$numberInt": "1" },
+    "actionType": "WIRE_TRANSFER",
+    "accountId": { "$numberInt": "4" },
+    "relatedAccountId": { "$numberInt": "6" },
+    "customerId": { "$numberInt": "3" },
+    "transactionId": { "$numberInt": "11" },
+    "timestamp": { "$date": "2026-11-20T14:00:00Z" },
+    "details": "Employee processed the requested wire transfer from account 4 to account 6."
+  },
+  {
+    "_id": { "$oid": "674f00000000000000000004" },
+    "employeeId": { "$numberInt": "2" },
+    "actionType": "VIEW_CUSTOMER_ACCOUNTS",
+    "customerId": { "$numberInt": "3" },
+    "timestamp": { "$date": "2026-11-21T09:30:00Z" },
+    "details": "Viewed accounts for customer 3."
+  }
+]
