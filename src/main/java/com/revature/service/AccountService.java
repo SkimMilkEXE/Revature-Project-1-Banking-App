@@ -99,6 +99,10 @@ public class AccountService {
         return account;
     }
 
+    List<Account> findByCustomer(int customerId) {
+        return accountDao.findByCustomerId(customerId);
+    }
+
     boolean updateStatus(int accountId, AccountStatus status) {
         return accountDao.updateStatus(accountId, status);
     }
