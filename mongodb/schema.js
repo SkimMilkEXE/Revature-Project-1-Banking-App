@@ -6,15 +6,37 @@
 const noteValidator = {
   $jsonSchema: {
     bsonType: "object",
-    required: ["accountId", "employeeId", "category", "note", "createdAt", "resolved"],
+    required: ["accountId", "employeeId", "category", "note", "createdAt"],
     oneOf: [
       {
-        properties: { resolved: { enum: [false] } },
-        required: ["resolved"]
+        properties: {
+          category: { enum: ["GENERAL", "WIRE_TRANSFER", "CUSTOMER_CONTACT"] }
+        },
+        required: ["category"],
+        not: {
+          anyOf: [
+            { required: ["flagStatus"] },
+            { required: ["resolution"] }
+          ]
+        }
       },
       {
-        properties: { resolved: { enum: [true] } },
-        required: ["resolved", "resolvedAt", "resolvedByEmployeeId", "resolutionNote"]
+        properties: {
+          category: { enum: ["SUSPICIOUS_ACTIVITY"] },
+          flagStatus: { enum: ["OPEN", "RESOLVED"] }
+        },
+        required: ["category", "flagStatus"],
+        oneOf: [
+          {
+            properties: { flagStatus: { enum: ["OPEN"] } },
+            required: ["flagStatus"],
+            not: { required: ["resolution"] }
+          },
+          {
+            properties: { flagStatus: { enum: ["RESOLVED"] } },
+            required: ["flagStatus", "resolution"]
+          }
+        ]
       }
     ],
     properties: {
@@ -32,12 +54,16 @@ const noteValidator = {
         bsonType: "array",
         items: { bsonType: "string" }
       },
-      // The note text remains immutable. A suspicious flag may be resolved once;
-      // record the resolver, time, and reason with the state change.
-      resolved: { bsonType: "bool" },
-      resolvedAt: { bsonType: "date" },
-      resolvedByEmployeeId: { bsonType: ["int", "long"], minimum: 1 },
-      resolutionNote: { bsonType: "string", minLength: 1 }
+      flagStatus: { bsonType: "string", enum: ["OPEN", "RESOLVED"] },
+      resolution: {
+        bsonType: "object",
+        required: ["resolvedAt", "resolvedByEmployeeId", "resolutionNote"],
+        properties: {
+          resolvedAt: { bsonType: "date" },
+          resolvedByEmployeeId: { bsonType: ["int", "long"], minimum: 1 },
+          resolutionNote: { bsonType: "string", minLength: 1 }
+        }
+      }
     }
   }
 };
@@ -98,14 +124,8 @@ db.account_notes.createIndex(
   { name: "notes_by_employee_newest" }
 );
 db.account_notes.createIndex(
-  { accountId: 1, createdAt: -1 },
-  {
-    name: "open_suspicious_notes_by_account",
-    partialFilterExpression: {
-      category: "SUSPICIOUS_ACTIVITY",
-      resolved: false
-    }
-  }
+  { flagStatus: 1, accountId: 1 },
+  { name: "open_flags_by_account" }
 );
 
 // Employee activity history and filtering.
