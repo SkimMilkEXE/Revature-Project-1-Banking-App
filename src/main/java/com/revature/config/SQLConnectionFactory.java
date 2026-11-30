@@ -11,11 +11,11 @@ import java.util.Properties;
 /**
  * Opens PostgreSQL connections using the settings in application.properties.
  */
-public final class ConnectionFactory {
+public final class SQLConnectionFactory {
 
     private static Properties properties;
 
-    private ConnectionFactory() {
+    private SQLConnectionFactory() {
     }
 
     /**
@@ -32,7 +32,7 @@ public final class ConnectionFactory {
 
     private static synchronized Properties properties() {
         if (properties == null) {
-            try (InputStream in = ConnectionFactory.class.getClassLoader()
+            try (InputStream in = SQLConnectionFactory.class.getClassLoader()
                     .getResourceAsStream("application.properties")) {
                 if (in == null) {
                     throw new IllegalStateException("application.properties not found. Copy "
