@@ -12,6 +12,7 @@ import java.util.Properties;
  * Opens PostgreSQL connections using the settings in application.properties.
  */
 public final class SQLConnectionFactory {
+    private static final String POSTGRES_SCHEMA = "Revature Banking App";
 
     private static Properties properties;
 
@@ -24,10 +25,21 @@ public final class SQLConnectionFactory {
     // shortcut: a new connection per call, no pool; fine for a console app, add HikariCP if it ever gets slow.
     public static Connection getConnection() throws SQLException {
         Properties props = properties();
-        return DriverManager.getConnection(
+        Connection connection = DriverManager.getConnection(
                 props.getProperty("db.postgres.url"),
                 props.getProperty("db.postgres.username"),
                 props.getProperty("db.postgres.password"));
+        try {
+            connection.setSchema(POSTGRES_SCHEMA);
+            return connection;
+        } catch (SQLException e) {
+            try {
+                connection.close();
+            } catch (SQLException closeError) {
+                e.addSuppressed(closeError);
+            }
+            throw e;
+        }
     }
 
     private static synchronized Properties properties() {
