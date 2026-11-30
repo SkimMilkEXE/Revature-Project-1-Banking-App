@@ -1,29 +1,25 @@
 package com.revature;
 
-import com.revature.config.SQLConnectionFactory;
-import com.revature.config.MongoConnectionFactory;
-import com.mongodb.MongoException;
+import com.revature.dao.postgres.PostgresAccountDao;
+import com.revature.dao.postgres.PostgresCustomerDao;
+import com.revature.dao.postgres.PostgresEmployeeDao;
+import com.revature.dao.postgres.PostgresTransactionDao;
+import com.revature.service.AccountService;
+import com.revature.service.AuthService;
+import com.revature.service.CustomerService;
+import com.revature.service.TransactionService;
+import com.revature.ui.ConsoleApp;
 
-import java.io.UncheckedIOException;
-import java.sql.Connection;
-import java.sql.SQLException;
+public class App {
+    public static void main(String[] args) {
+        AccountService accountService = new AccountService(new PostgresAccountDao());
+        TransactionService transactionService = new TransactionService(
+                accountService, new PostgresTransactionDao());
+        PostgresCustomerDao customerDao = new PostgresCustomerDao();
+        AuthService authService = new AuthService(
+                customerDao, new PostgresEmployeeDao());
+        CustomerService customerService = new CustomerService(customerDao);
 
-public class App
-{
-    public static void main( String[] args )
-    {
-        // Temporary connection check until the console menus exist.
-        try (Connection connection = SQLConnectionFactory.getConnection()) {
-            System.out.println("Connected to PostgreSQL " + connection.getMetaData().getDatabaseProductVersion());
-        } catch (SQLException e) {
-            System.out.println("Could not connect to PostgreSQL: " + e.getMessage());
-        }
-
-        try (MongoConnectionFactory mongo = new MongoConnectionFactory()) {
-            mongo.verifyConnection();
-            System.out.println("Connected to MongoDB database " + mongo.getDatabase().getName());
-        } catch (MongoException | IllegalArgumentException | IllegalStateException | UncheckedIOException e) {
-            System.out.println("Could not connect to MongoDB: " + e.getMessage());
-        }
+        new ConsoleApp(authService, customerService, accountService, transactionService).run();
     }
 }
