@@ -73,6 +73,7 @@ public class ConsoleApp {
             output.println("3. Register as a customer");
             output.println("0. Exit");
             String choice = readLine("Choose an option: ");
+            System.out.println();
             if (choice == null) {
                 break;
             }
@@ -116,6 +117,7 @@ public class ConsoleApp {
         String lastName = readLine("Last name: ");
         String email = readLine("Email: ");
         String phone = readLine("Phone (optional): ");
+        System.out.println();
         if (!running || username == null || password == null || confirmation == null
                 || firstName == null || lastName == null || email == null || phone == null) {
             return;
@@ -147,6 +149,7 @@ public class ConsoleApp {
             output.println("10. Close account");
             output.println("0. Log out");
             String choice = readLine("Choose an option: ");
+            System.out.println();
             if (choice == null) {
                 return;
             }
@@ -176,6 +179,7 @@ public class ConsoleApp {
             output.println("1. Search customers");
             output.println("0. Log out");
             String choice = readLine("Choose an option: ");
+            System.out.println();
             if (choice == null) {
                 return;
             }
