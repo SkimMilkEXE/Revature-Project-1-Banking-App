@@ -6,17 +6,18 @@ SET search_path TO "Revature Banking App";
 -- RESTART IDENTITY resets the ids to 1, which the foreign key values below depend on.
 TRUNCATE transactions, accounts, employees, customers RESTART IDENTITY CASCADE;
 
--- Passwords are placeholders until the app picks a hashing method; these users cannot log in yet.
+-- Local development passwords (made up): customers use Customer123!, employees use Employee123!.
+-- Hashes come from PasswordHasher (PBKDF2-SHA256); each user has its own salt.
 INSERT INTO customers (username, password_hash, first_name, last_name, email, phone) VALUES
-    ('jdoe',    'PLACEHOLDER_HASH', 'John',  'Doe',    'jdoe@example.com',    '555-0101'),  -- id 1
-    ('asmith',  'PLACEHOLDER_HASH', 'Alice', 'Smith',  'asmith@example.com',  '555-0102'),  -- id 2
-    ('bwong',   'PLACEHOLDER_HASH', 'Ben',   'Wong',   'bwong@example.com',   NULL),        -- id 3
-    ('cgarcia', 'PLACEHOLDER_HASH', 'Carla', 'Garcia', 'cgarcia@example.com', '555-0104'),  -- id 4
-    ('dpatel',  'PLACEHOLDER_HASH', 'Dev',   'Patel',  'dpatel@example.com',  '555-0105');  -- id 5
+    ('jdoe',    'pbkdf2-sha256$600000$uNyRM8u9Kf7c5DhSK1fBsw$-7p6TzrG-E4imWnhjEtcKYoS4v6rQMdbem0d2iuPNqw', 'John',  'Doe',    'jdoe@example.com',    '555-0101'),  -- id 1
+    ('asmith',  'pbkdf2-sha256$600000$VMTg8Y3u0p6rpVACzKiJ-w$r8Ih07x8zqa-H4cMgmqzTfaoFL2WBeihBwfG3Ms1bhY', 'Alice', 'Smith',  'asmith@example.com',  '555-0102'),  -- id 2
+    ('bwong',   'pbkdf2-sha256$600000$9AvSq6IOWfvNao0jHg5LAw$pP_JZp6kAw112i_R0B2Gl2kp8MLzjKQ8eOo-bCs0nUU', 'Ben',   'Wong',   'bwong@example.com',   NULL),        -- id 3
+    ('cgarcia', 'pbkdf2-sha256$600000$KvW2G5t1bhCC-ij3quWXkQ$x5RiFfe_nbcdW0WCf7OOh3i95pAsJg4XUssrxYo5gZg', 'Carla', 'Garcia', 'cgarcia@example.com', '555-0104'),  -- id 4
+    ('dpatel',  'pbkdf2-sha256$600000$ouspexlM9w52fy9YRSvbsA$PbzhschEnmDDUOA3zIRB_NsE991iC3f7FJ1UFo9nHT0', 'Dev',   'Patel',  'dpatel@example.com',  '555-0105');  -- id 5
 
 INSERT INTO employees (username, password_hash, first_name, last_name) VALUES
-    ('mlee',  'PLACEHOLDER_HASH', 'Maria', 'Lee'),   -- id 1
-    ('rkhan', 'PLACEHOLDER_HASH', 'Raj',   'Khan');  -- id 2
+    ('mlee',  'pbkdf2-sha256$600000$TBeSe8pPgfwyetYZ3UFmMw$YqRTcmcmjn4ABt6oI3unboKH4_CB54rZqvP0OqCBluE', 'Maria', 'Lee'),   -- id 1
+    ('rkhan', 'pbkdf2-sha256$600000$tc5aHhQZFrsPAU_H5lRk6A$yHUYDRZWwKfBmhQnzB_OAmGANLeX2F7Q6Ifie-XsaUs', 'Raj',   'Khan');  -- id 2
 
 -- Each balance equals the last balance_after of that account's transactions below.
 INSERT INTO accounts (customer_id, account_type, balance, status, opened_at) VALUES
