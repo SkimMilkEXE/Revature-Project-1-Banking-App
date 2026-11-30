@@ -3,8 +3,11 @@ package com.revature.ui;
 import com.revature.model.Customer;
 import com.revature.model.LoggedInUser;
 import com.revature.service.AccountService;
+import com.revature.service.ActivityLogService;
 import com.revature.service.AuthService;
 import com.revature.service.CustomerService;
+import com.revature.service.EmployeeService;
+import com.revature.service.NoteService;
 import com.revature.service.TransactionService;
 import com.revature.ui.customer.CustomerMenu;
 import com.revature.ui.employee.EmployeeMenu;
@@ -24,25 +27,31 @@ public class ConsoleApp {
     private boolean running = true;
 
     public ConsoleApp(AuthService authService, CustomerService customerService,
-                      AccountService accountService, TransactionService transactionService) {
-        this(authService, customerService, accountService, transactionService, new ConsoleIO());
+                      AccountService accountService, TransactionService transactionService,
+                      EmployeeService employeeService, NoteService noteService,
+                      ActivityLogService activityLogService) {
+        this(authService, customerService, accountService, transactionService,
+                employeeService, noteService, activityLogService, new ConsoleIO());
     }
 
     public ConsoleApp(AuthService authService, CustomerService customerService,
                       AccountService accountService, TransactionService transactionService,
-                      BufferedReader input, PrintStream output) {
-        this(authService, customerService, accountService, transactionService,
-                new ConsoleIO(input, output));
+                      EmployeeService employeeService, NoteService noteService,
+                      ActivityLogService activityLogService, BufferedReader input, PrintStream output) {
+        this(authService, customerService, accountService, transactionService, employeeService,
+                noteService, activityLogService, new ConsoleIO(input, output));
     }
 
     private ConsoleApp(AuthService authService, CustomerService customerService,
                        AccountService accountService, TransactionService transactionService,
-                       ConsoleIO io) {
+                       EmployeeService employeeService, NoteService noteService,
+                       ActivityLogService activityLogService, ConsoleIO io) {
         this.authService = Objects.requireNonNull(authService, "authService");
         Objects.requireNonNull(customerService, "customerService");
         this.io = Objects.requireNonNull(io, "io");
         this.customerMenu = new CustomerMenu(io, accountService, transactionService, customerService);
-        this.employeeMenu = new EmployeeMenu(io, customerService);
+        this.employeeMenu = new EmployeeMenu(io, customerService, transactionService,
+                employeeService, noteService, activityLogService);
     }
 
     /**

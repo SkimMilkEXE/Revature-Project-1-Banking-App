@@ -131,6 +131,30 @@ public final class ConsoleIO {
     }
 
     /**
+     * Reads an optional positive integer; a blank line means no filter.
+     *
+     * @return the parsed value, or null for a blank line or end of input
+     */
+    public Integer readOptionalPositiveInt(String prompt) {
+        while (!inputEnded) {
+            String value = readLine(prompt);
+            if (value == null || value.isBlank()) {
+                return null;
+            }
+            try {
+                int parsed = Integer.parseInt(value.trim());
+                if (parsed > 0) {
+                    return parsed;
+                }
+            } catch (NumberFormatException ignored) {
+                // Prompt again with a user-facing message below.
+            }
+            println("Enter a whole number greater than zero, or leave blank.");
+        }
+        return null;
+    }
+
+    /**
      * Re-prompts until the input can be parsed as a decimal amount or input ends.
      *
      * @return the parsed amount, or null when the input stream has ended
