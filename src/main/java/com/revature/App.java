@@ -1,6 +1,6 @@
 package com.revature;
 
-import com.revature.config.ConnectionFactory;
+import com.revature.config.SQLConnectionFactory;
 import com.revature.config.MongoConnectionFactory;
 import com.mongodb.MongoException;
 
@@ -13,7 +13,7 @@ public class App
     public static void main( String[] args )
     {
         // Temporary connection check until the console menus exist.
-        try (Connection connection = ConnectionFactory.getConnection()) {
+        try (Connection connection = SQLConnectionFactory.getConnection()) {
             System.out.println("Connected to PostgreSQL " + connection.getMetaData().getDatabaseProductVersion());
         } catch (SQLException e) {
             System.out.println("Could not connect to PostgreSQL: " + e.getMessage());

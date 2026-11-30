@@ -1,6 +1,6 @@
 package com.revature.dao.postgres;
 
-import com.revature.config.ConnectionFactory;
+import com.revature.config.SQLConnectionFactory;
 import com.revature.dao.EmployeeDao;
 import com.revature.exception.DataAccessException;
 import com.revature.model.Employee;
@@ -25,7 +25,7 @@ public class PostgresEmployeeDao implements EmployeeDao {
     }
 
     private Optional<Employee> findOne(String sql, Object key) {
-        try (Connection connection = ConnectionFactory.getConnection();
+        try (Connection connection = SQLConnectionFactory.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setObject(1, key);
             try (ResultSet rs = statement.executeQuery()) {

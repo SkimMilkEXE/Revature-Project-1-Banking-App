@@ -1,6 +1,6 @@
 package com.revature.dao.postgres;
 
-import com.revature.config.ConnectionFactory;
+import com.revature.config.SQLConnectionFactory;
 import com.revature.dao.CustomerDao;
 import com.revature.exception.DataAccessException;
 import com.revature.model.Customer;
@@ -20,7 +20,7 @@ public class PostgresCustomerDao implements CustomerDao {
     public Customer create(Customer customer) {
         String sql = "INSERT INTO customers (username, password_hash, first_name, last_name, email, phone) "
                 + "VALUES (?, ?, ?, ?, ?, ?) RETURNING customer_id, created_at";
-        try (Connection connection = ConnectionFactory.getConnection();
+        try (Connection connection = SQLConnectionFactory.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, customer.getUsername());
             statement.setString(2, customer.getPasswordHash());
@@ -55,7 +55,7 @@ public class PostgresCustomerDao implements CustomerDao {
                 + "WHERE username ILIKE ? OR first_name ILIKE ? OR last_name ILIKE ? "
                 + "ORDER BY last_name, first_name";
         String pattern = "%" + text + "%";
-        try (Connection connection = ConnectionFactory.getConnection();
+        try (Connection connection = SQLConnectionFactory.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, pattern);
             statement.setString(2, pattern);
@@ -76,7 +76,7 @@ public class PostgresCustomerDao implements CustomerDao {
     public boolean update(Customer customer) {
         String sql = "UPDATE customers SET password_hash = ?, first_name = ?, last_name = ?, email = ?, phone = ? "
                 + "WHERE customer_id = ?";
-        try (Connection connection = ConnectionFactory.getConnection();
+        try (Connection connection = SQLConnectionFactory.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, customer.getPasswordHash());
             statement.setString(2, customer.getFirstName());
@@ -91,7 +91,7 @@ public class PostgresCustomerDao implements CustomerDao {
     }
 
     private Optional<Customer> findOne(String sql, Object key) {
-        try (Connection connection = ConnectionFactory.getConnection();
+        try (Connection connection = SQLConnectionFactory.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setObject(1, key);
             try (ResultSet rs = statement.executeQuery()) {

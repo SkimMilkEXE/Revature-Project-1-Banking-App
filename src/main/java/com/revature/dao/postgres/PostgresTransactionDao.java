@@ -1,6 +1,6 @@
 package com.revature.dao.postgres;
 
-import com.revature.config.ConnectionFactory;
+import com.revature.config.SQLConnectionFactory;
 import com.revature.dao.TransactionDao;
 import com.revature.exception.DataAccessException;
 import com.revature.model.Transaction;
@@ -64,7 +64,7 @@ public class PostgresTransactionDao implements TransactionDao {
         }
         sql.append(" ORDER BY created_at DESC, transaction_id DESC");
 
-        try (Connection connection = ConnectionFactory.getConnection();
+        try (Connection connection = SQLConnectionFactory.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql.toString())) {
             for (int i = 0; i < params.size(); i++) {
                 statement.setObject(i + 1, params.get(i));
@@ -125,7 +125,7 @@ public class PostgresTransactionDao implements TransactionDao {
      * Runs the work as one JDBC transaction: commits if it all succeeds, rolls back if any step fails.
      */
     private Transaction inTransaction(String errorMessage, SqlWork work) {
-        try (Connection connection = ConnectionFactory.getConnection()) {
+        try (Connection connection = SQLConnectionFactory.getConnection()) {
             connection.setAutoCommit(false);
             try {
                 Transaction result = work.run(connection);

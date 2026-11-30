@@ -1,6 +1,6 @@
 package com.revature.dao.postgres;
 
-import com.revature.config.ConnectionFactory;
+import com.revature.config.SQLConnectionFactory;
 import com.revature.dao.AccountDao;
 import com.revature.exception.DataAccessException;
 import com.revature.model.Account;
@@ -21,7 +21,7 @@ public class PostgresAccountDao implements AccountDao {
     @Override
     public Account create(int customerId, AccountType accountType) {
         String sql = "INSERT INTO accounts (customer_id, account_type) VALUES (?, ?) RETURNING *";
-        try (Connection connection = ConnectionFactory.getConnection();
+        try (Connection connection = SQLConnectionFactory.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, customerId);
             statement.setString(2, accountType.name());
@@ -37,7 +37,7 @@ public class PostgresAccountDao implements AccountDao {
     @Override
     public Optional<Account> findById(int accountId) {
         String sql = "SELECT * FROM accounts WHERE account_id = ?";
-        try (Connection connection = ConnectionFactory.getConnection();
+        try (Connection connection = SQLConnectionFactory.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, accountId);
             try (ResultSet rs = statement.executeQuery()) {
@@ -51,7 +51,7 @@ public class PostgresAccountDao implements AccountDao {
     @Override
     public List<Account> findByCustomerId(int customerId) {
         String sql = "SELECT * FROM accounts WHERE customer_id = ? ORDER BY account_id";
-        try (Connection connection = ConnectionFactory.getConnection();
+        try (Connection connection = SQLConnectionFactory.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setInt(1, customerId);
             try (ResultSet rs = statement.executeQuery()) {
@@ -69,7 +69,7 @@ public class PostgresAccountDao implements AccountDao {
     @Override
     public boolean updateStatus(int accountId, AccountStatus status) {
         String sql = "UPDATE accounts SET status = ? WHERE account_id = ?";
-        try (Connection connection = ConnectionFactory.getConnection();
+        try (Connection connection = SQLConnectionFactory.getConnection();
              PreparedStatement statement = connection.prepareStatement(sql)) {
             statement.setString(1, status.name());
             statement.setInt(2, accountId);
