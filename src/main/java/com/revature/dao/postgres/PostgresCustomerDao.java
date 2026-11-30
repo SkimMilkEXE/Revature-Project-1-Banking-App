@@ -35,7 +35,7 @@ public class PostgresCustomerDao implements CustomerDao {
                 return customer;
             }
         } catch (SQLException e) {
-            throw new DataAccessException("Could not create customer " + customer.getUsername(), e);
+            throw PostgresErrors.translate(e, "Could not create customer " + customer.getUsername());
         }
     }
 
@@ -86,7 +86,7 @@ public class PostgresCustomerDao implements CustomerDao {
             statement.setInt(6, customer.getCustomerId());
             return statement.executeUpdate() == 1;
         } catch (SQLException e) {
-            throw new DataAccessException("Could not update customer " + customer.getCustomerId(), e);
+            throw PostgresErrors.translate(e, "Could not update customer " + customer.getCustomerId());
         }
     }
 

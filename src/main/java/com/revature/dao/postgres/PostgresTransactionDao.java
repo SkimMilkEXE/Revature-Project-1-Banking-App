@@ -137,7 +137,7 @@ public class PostgresTransactionDao implements TransactionDao {
             }
         } catch (SQLException e) {
             // The database's CHECK constraints reject overdrafts and amounts of zero or less.
-            throw new DataAccessException(errorMessage + ": " + e.getMessage(), e);
+            throw PostgresErrors.translate(e, errorMessage + ": " + e.getMessage());
         }
     }
 
