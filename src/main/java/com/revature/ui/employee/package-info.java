@@ -1,4 +1,4 @@
 /**
- * Console menus available to logged-in employees.
+ * Employee-only console workflows.
  */
 package com.revature.ui.employee;

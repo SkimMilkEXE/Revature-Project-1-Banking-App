@@ -1,4 +1,4 @@
 /**
- * Console menus available to logged-in customers.
+ * Customer-only account, transaction and profile console workflows.
  */
 package com.revature.ui.customer;

@@ -1,4 +1,4 @@
 /**
- * Presentation layer: console input/output shared by both roles (login, registration, input helpers).
+ * Shared console I/O, application startup, registration, login and role-based routing.
  */
 package com.revature.ui;
