@@ -15,6 +15,9 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Console workflows for a customer's accounts, transactions and profile.
+ */
 public final class CustomerMenu {
     private final ConsoleIO io;
     private final AccountService accountService;
@@ -29,6 +32,9 @@ public final class CustomerMenu {
         this.customerService = Objects.requireNonNull(customerService, "customerService");
     }
 
+    /**
+     * Displays the customer menu until logout or end of input.
+     */
     public void run(LoggedInUser user) {
         while (!io.isInputEnded()) {
             io.println();

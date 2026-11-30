@@ -8,6 +8,9 @@ import com.revature.ui.ConsoleIO;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * Console workflows available to an authenticated employee.
+ */
 public final class EmployeeMenu {
     private final ConsoleIO io;
     private final CustomerService customerService;
@@ -17,6 +20,9 @@ public final class EmployeeMenu {
         this.customerService = Objects.requireNonNull(customerService, "customerService");
     }
 
+    /**
+     * Displays the employee menu until logout or end of input.
+     */
     public void run(LoggedInUser user) {
         while (!io.isInputEnded()) {
             io.println();

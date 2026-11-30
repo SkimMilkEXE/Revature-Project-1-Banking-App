@@ -24,9 +24,16 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
+/**
+ * MongoDB implementation of {@link AccountNoteDao}. Mongo document ids are ObjectIds, while
+ * PostgreSQL ids are stored as numeric references.
+ */
 public class MongoAccountNoteDao implements AccountNoteDao {
     private final MongoCollection<Document> collection;
 
+    /**
+     * Uses the shared Mongo database without taking ownership of its client.
+     */
     public MongoAccountNoteDao(MongoDatabase database) {
         if (database == null) {
             throw new IllegalArgumentException("MongoDB database is required.");
@@ -34,6 +41,9 @@ public class MongoAccountNoteDao implements AccountNoteDao {
         collection = database.getCollection("account_notes");
     }
 
+    /**
+     * Creates a note. Suspicious-activity notes default to OPEN; other categories cannot be flagged.
+     */
     @Override
     public AccountNote create(AccountNote note) {
         validateNewNote(note);
@@ -66,6 +76,9 @@ public class MongoAccountNoteDao implements AccountNoteDao {
         }
     }
 
+    /**
+     * Lists an account's notes newest first.
+     */
     @Override
     public List<AccountNote> findByAccountIdNewestFirst(int accountId) {
         requirePositive(accountId, "accountId");
@@ -80,6 +93,11 @@ public class MongoAccountNoteDao implements AccountNoteDao {
         }
     }
 
+    /**
+     * Applies every populated filter as an AND condition and sorts matches newest first.
+     *
+     * @throws IllegalArgumentException if no filter field is provided
+     */
     @Override
     public List<AccountNote> findByFilter(AccountNoteFilter filter) {
         List<Bson> filters = buildFilters(filter);
@@ -94,6 +112,9 @@ public class MongoAccountNoteDao implements AccountNoteDao {
         }
     }
 
+    /**
+     * Returns sorted, distinct account ids with an open suspicious-activity flag.
+     */
     @Override
     public List<Integer> findAccountsWithOpenSuspiciousFlags() {
         try {
@@ -111,6 +132,11 @@ public class MongoAccountNoteDao implements AccountNoteDao {
         }
     }
 
+    /**
+     * Atomically resolves an open suspicious flag without changing the note text.
+     *
+     * @return false if the note is missing or is no longer open
+     */
     @Override
     public boolean resolveSuspiciousFlag(String noteId, NoteResolution resolution) {
         if (noteId == null || !ObjectId.isValid(noteId)) {
@@ -225,10 +251,16 @@ public class MongoAccountNoteDao implements AccountNoteDao {
         }
     }
 
+    /**
+     * Converts application timestamps to BSON dates, which store UTC instants at millisecond precision.
+     */
     private static Date toDate(OffsetDateTime value) {
         return Date.from(value.toInstant());
     }
 
+    /**
+     * Maps a Mongo document back to the application model and rejects malformed persisted data.
+     */
     private static AccountNote fromDocument(Document document) {
         try {
             AccountNote note = new AccountNote();

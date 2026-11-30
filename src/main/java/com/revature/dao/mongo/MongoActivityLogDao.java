@@ -19,9 +19,16 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+/**
+ * MongoDB implementation of {@link ActivityLogDao}. Mongo document ids are ObjectIds, while
+ * PostgreSQL ids are stored as numeric references.
+ */
 public class MongoActivityLogDao implements ActivityLogDao {
     private final MongoCollection<Document> collection;
 
+    /**
+     * Uses the shared Mongo database without taking ownership of its client.
+     */
     public MongoActivityLogDao(MongoDatabase database) {
         if (database == null) {
             throw new IllegalArgumentException("MongoDB database is required.");
@@ -29,6 +36,9 @@ public class MongoActivityLogDao implements ActivityLogDao {
         collection = database.getCollection("activity_logs");
     }
 
+    /**
+     * Appends an activity record; optional PostgreSQL references are omitted when absent.
+     */
     @Override
     public ActivityLogEntry create(ActivityLogEntry entry) {
         validateNewEntry(entry);
@@ -52,6 +62,9 @@ public class MongoActivityLogDao implements ActivityLogDao {
         }
     }
 
+    /**
+     * Lists an account's activity newest first.
+     */
     @Override
     public List<ActivityLogEntry> findByAccountIdNewestFirst(int accountId) {
         requirePositive(accountId, "accountId");
@@ -66,6 +79,11 @@ public class MongoActivityLogDao implements ActivityLogDao {
         }
     }
 
+    /**
+     * Applies every populated filter as an AND condition and sorts matches newest first.
+     *
+     * @throws IllegalArgumentException if no filter field is provided
+     */
     @Override
     public List<ActivityLogEntry> findByFilter(ActivityLogFilter filter) {
         List<Bson> filters = buildFilters(filter);
@@ -164,10 +182,16 @@ public class MongoActivityLogDao implements ActivityLogDao {
         }
     }
 
+    /**
+     * Converts application timestamps to BSON dates, which store UTC instants at millisecond precision.
+     */
     private static Date toDate(OffsetDateTime value) {
         return Date.from(value.toInstant());
     }
 
+    /**
+     * Maps a Mongo document back to the application model and rejects malformed persisted data.
+     */
     private static ActivityLogEntry fromDocument(Document document) {
         try {
             ActivityLogEntry entry = new ActivityLogEntry();

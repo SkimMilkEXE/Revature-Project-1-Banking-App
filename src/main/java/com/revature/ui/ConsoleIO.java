@@ -16,6 +16,9 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Objects;
 
+/**
+ * Shared console input, output, validation and user-facing error handling.
+ */
 public final class ConsoleIO {
     private final BufferedReader input;
     private final Console console;
@@ -52,6 +55,11 @@ public final class ConsoleIO {
         output.printf(format, args);
     }
 
+    /**
+     * Displays a prompt and reads one line.
+     *
+     * @return the input line, or null when the input stream has ended
+     */
     public String readLine(String prompt) {
         String line;
         if (console != null) {
@@ -71,6 +79,13 @@ public final class ConsoleIO {
         return line;
     }
 
+    /**
+     * Reads a password without echo when a system console is available.
+     *
+     * <p>When input is redirected or no system console exists, reads from the configured input reader.
+     *
+     * @return the password, or null when the input stream has ended
+     */
     public String readPassword(String prompt) {
         if (console == null) {
             return readLine(prompt);
@@ -91,6 +106,11 @@ public final class ConsoleIO {
         return inputEnded;
     }
 
+    /**
+     * Re-prompts until a positive integer is entered or input ends.
+     *
+     * @return the parsed value, or null when the input stream has ended
+     */
     public Integer readPositiveInt(String prompt) {
         while (!inputEnded) {
             String value = readLine(prompt);
@@ -110,6 +130,11 @@ public final class ConsoleIO {
         return null;
     }
 
+    /**
+     * Re-prompts until the input can be parsed as a decimal amount or input ends.
+     *
+     * @return the parsed amount, or null when the input stream has ended
+     */
     public BigDecimal readAmount(String prompt) {
         while (!inputEnded) {
             String value = readLine(prompt);
@@ -125,6 +150,11 @@ public final class ConsoleIO {
         return null;
     }
 
+    /**
+     * Reads an enum value; a blank line means no filter.
+     *
+     * @return the selected value, or null for a blank line or end of input
+     */
     public <E extends Enum<E>> E readOptionalEnum(String prompt, Class<E> enumType) {
         while (!inputEnded) {
             String value = readLine(prompt);
@@ -140,6 +170,11 @@ public final class ConsoleIO {
         return null;
     }
 
+    /**
+     * Reads an ISO-8601 date; a blank line means no date filter.
+     *
+     * @return the date, or null for a blank line or end of input
+     */
     public LocalDate readOptionalDate(String prompt) {
         while (!inputEnded) {
             String value = readLine(prompt);
@@ -155,6 +190,9 @@ public final class ConsoleIO {
         return null;
     }
 
+    /**
+     * Runs a user operation and displays expected banking or data-access errors without ending the menu.
+     */
     public void runSafely(Runnable action) {
         try {
             action.run();
@@ -165,6 +203,9 @@ public final class ConsoleIO {
         }
     }
 
+    /**
+     * Formats a monetary value with two decimal places.
+     */
     public static String formatMoney(BigDecimal amount) {
         return "$" + amount.setScale(2).toPlainString();
     }

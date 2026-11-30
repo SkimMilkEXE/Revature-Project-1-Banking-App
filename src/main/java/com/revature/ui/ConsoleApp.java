@@ -45,6 +45,9 @@ public class ConsoleApp {
         this.employeeMenu = new EmployeeMenu(io, customerService);
     }
 
+    /**
+     * Runs the main menu until the user exits or input ends.
+     */
     public void run() {
         while (running && !io.isInputEnded()) {
             io.println();

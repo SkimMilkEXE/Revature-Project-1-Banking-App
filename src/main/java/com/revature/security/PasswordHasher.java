@@ -8,6 +8,9 @@ import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Base64;
 
+/**
+ * Hashes and verifies passwords using salted PBKDF2-HMAC-SHA256.
+ */
 public final class PasswordHasher {
     private static final String FORMAT = "pbkdf2-sha256";
     private static final int ITERATIONS = 600_000;
@@ -21,6 +24,11 @@ public final class PasswordHasher {
     private PasswordHasher() {
     }
 
+    /**
+     * Creates a password hash containing the algorithm version, work factor, salt and derived key.
+     *
+     * @throws IllegalArgumentException if the password is null or empty
+     */
     public static String hash(String password) {
         if (password == null || password.isEmpty()) {
             throw new IllegalArgumentException("Password must not be null or empty.");
@@ -39,6 +47,11 @@ public final class PasswordHasher {
         }
     }
 
+    /**
+     * Checks a password against a stored hash without exposing whether its components are malformed.
+     *
+     * @return true only when the password matches a valid supported hash
+     */
     public static boolean verify(String password, String encodedHash) {
         if (password == null || password.isEmpty()
                 || encodedHash == null || encodedHash.length() > 128) {
